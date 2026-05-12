@@ -8,22 +8,49 @@
 </head>
 <body>
   <main class="app">
-    <h1>📝 Yapılacaklar</h1>
+    <!-- 1. Giriş / Kayıt ekranı -->
+    <section id="auth-view" class="view">
+      <h1>📝 Todo</h1>
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Giriş Yap</button>
+        <button id="tab-signup" class="tab" type="button">Kaydol</button>
+      </div>
 
-    <form id="todo-form" class="todo-form">
-      <input
-        type="text"
-        id="todo-input"
-        placeholder="Yeni görev ekle..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit">Ekle</button>
-    </form>
+      <form id="auth-form" class="form">
+        <input type="email" id="auth-email" placeholder="E-posta" autocomplete="email" required />
+        <input type="password" id="auth-password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" minlength="6" required />
+        <button type="submit" id="auth-submit">Giriş Yap</button>
+      </form>
+    </section>
+
+    <!-- 2. OTP doğrulama ekranı -->
+    <section id="otp-view" class="view hidden">
+      <h1>✉️ Kodu Gir</h1>
+      <p class="hint"><span id="otp-email"></span> adresine gönderilen 6 haneli kodu girin.</p>
+      <form id="otp-form" class="form">
+        <input type="text" id="otp-code" placeholder="6 haneli kod" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required />
+        <button type="submit">Doğrula ve Giriş Yap</button>
+      </form>
+      <button id="otp-back" class="link-btn" type="button">← Geri dön</button>
+    </section>
+
+    <!-- 3. Todo ekranı -->
+    <section id="todo-view" class="view hidden">
+      <div class="topbar">
+        <h1>📝 Yapılacaklar</h1>
+        <button id="logout-btn" class="link-btn" type="button">Çıkış</button>
+      </div>
+      <p class="hint" id="user-email"></p>
+
+      <form id="todo-form" class="form row">
+        <input type="text" id="todo-input" placeholder="Yeni görev ekle..." autocomplete="off" required />
+        <button type="submit">Ekle</button>
+      </form>
+
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
 
     <p id="status" class="status"></p>
-
-    <ul id="todo-list" class="todo-list"></ul>
   </main>
 
   <script src="app.js"></script>
